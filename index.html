@@ -138,6 +138,11 @@ dialog::backdrop{background:rgb(23 18 28/.6);backdrop-filter:blur(3px)}
 .comprar:hover{background:#d73f20}
 .comprar.ml{background:#ffe600;color:#2d3277}
 .nota{font-size:14px;color:var(--mut);margin:0}
+.desc{border-top:1.5px solid var(--line);padding-top:16px}
+.desc h3{font:800 15px "Plus Jakarta Sans",sans-serif;margin:0 0 8px}
+.desc p{margin:0;font-size:15px;line-height:1.6;color:#3a3140;white-space:pre-line}
+.trilho video{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:contain;background:#000;scroll-snap-align:center}
+.tag.vid{left:auto;right:10px;background:var(--ink);color:#fff}
 .fechar{position:absolute;top:12px;right:12px;z-index:3;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:24px;cursor:pointer}
 footer{background:var(--ink);color:#fff;padding-block:48px calc(36px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
@@ -268,6 +273,7 @@ footer a:hover,footer button:hover{color:var(--yel)}
       <a class="comprar" id="mshop" target="_blank" rel="noopener">Comprar na Shopee</a>
       <a class="comprar ml" id="mml" target="_blank" rel="noopener" hidden>Comprar no Mercado Livre</a>
       <p class="nota">Você vai para a página do produto na Shopee, onde escolhe cor ou tamanho, vê o frete e finaliza a compra com segurança.</p>
+      <div class="desc" id="mdesc" hidden><h3>Sobre o produto</h3><p id="mdtxt"></p></div>
     </div>
   </div>
 </dialog>
@@ -318,7 +324,9 @@ if (Object.keys(campos).some(c => q.get(c))) {
   const CAPAS = {'Brinquedos':'58224009529','Bicicletas e passeio':'58224115786','Calçados':'23994816174','Cozinha':'58274337438','Casa e organização':'58274422216','Limpeza e lavanderia':'58273916796','Escola e papelaria':'58223905920','Pets':'22195417459','Beleza e cuidados':'58223898026','Ferramentas':'22499903914','Natal e festas':'58274101253'};
   const ESTRELAS = ['58225189085', '58274018293', '58225200468', '58274019669'];
   const POR_PAG = 40;
-  let todos = [], lista = [], mostrando = 0, cat = 'Todos';
+  let todos = [], lista = [], mostrando = 0, cat = 'Todos', atualId = null, descP = null;
+  const VID = 'https://wedrop-products-images.nyc3.cdn.digitaloceanspaces.com/videos/';
+  const carregarDesc = () => descP || (descP = fetch('descricoes.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -331,7 +339,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
   const cardHTML = p => {
     const f = fotos(p, 'md');
     return `<button class="card" type="button" data-id="${esc(p.id)}">
-      <div class="foto">${p.g === 'Calçados' && !p.i.length ? '<span class="tag">Fabricação própria</span>' : ''}${img(f[0])}${f[1] ? img(f[1]) : ''}</div>
+      <div class="foto">${p.g === 'Calçados' && !p.i.length ? '<span class="tag">Fabricação própria</span>' : ''}${p.v ? '<span class="tag vid">▶ Vídeo</span>' : ''}${img(f[0])}${f[1] ? img(f[1]) : ''}</div>
       <div class="info"><span class="nome">${esc(p.t)}</span><div class="linha"><span class="preco">${precoHTML(p)}</span><span class="mini" aria-hidden="true">→</span></div></div>
     </button>`;
   };
@@ -385,9 +393,14 @@ if (Object.keys(campos).some(c => q.get(c))) {
   function abrir(id, push) {
     const p = todos.find(x => x.id === id); if (!p) return;
     const fs = fotos(p, 'xl');
-    $('trilho').innerHTML = fs.map((f, i) => `<img src="${esc(f)}" alt="${esc(p.t)}, foto ${i + 1}" loading="lazy">`).join('');
-    $('pontos').innerHTML = fs.length > 1 ? fs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
-    $('ant').hidden = $('prox').hidden = fs.length < 2;
+    const vid = p.v ? `<video controls playsinline preload="none" poster="${esc(fs[0] || '')}" src="${esc(VID + p.v)}"></video>` : '';
+    $('trilho').innerHTML = fs.slice(0, 1).map(f => `<img src="${esc(f)}" alt="${esc(p.t)}, foto 1">`).join('') + vid + fs.slice(1).map((f, i) => `<img src="${esc(f)}" alt="${esc(p.t)}, foto ${i + 2}" loading="lazy">`).join('');
+    const nSl = fs.length + (vid ? 1 : 0);
+    $('pontos').innerHTML = nSl > 1 ? Array.from({length: nSl}, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
+    $('ant').hidden = $('prox').hidden = nSl < 2;
+    $('mdesc').hidden = true;
+    carregarDesc().then(D => { if (atualId !== p.id) return; const t = D[p.id]; $('mdesc').hidden = !t; if (t) $('mdtxt').textContent = t; });
+    atualId = p.id;
     $('mcat').textContent = p.g;
     $('mtit').textContent = p.t;
     $('mpre').innerHTML = precoHTML(p);
@@ -397,7 +410,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
     if (!$('modal').open) $('modal').showModal();
     if (push) history.replaceState(null, '', '#p-' + p.id);
   }
-  const fechar = () => $('modal').close();
+  const fechar = () => { $('modal').close(); $('trilho').querySelectorAll('video').forEach(v => v.pause()); };
   $('modal').addEventListener('close', () => { if (location.hash.startsWith('#p-')) history.replaceState(null, '', location.pathname); });
   $('modal').addEventListener('click', e => { if (e.target === $('modal')) fechar(); });
   $('fechar').addEventListener('click', fechar);
