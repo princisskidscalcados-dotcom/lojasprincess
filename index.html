@@ -28,8 +28,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.toldo{background:var(--rose);color:#fff;position:relative}
-.toldo::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 14px 0,var(--rose) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.toldo{background:#c2255c;color:#fff;position:relative}
+.toldo::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 14px 0,#c2255c 13px,transparent 14px) 0 0/28px 14px repeat-x}
 .topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px 18px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
 .marca svg{width:44px;height:44px;flex:none}
@@ -93,7 +93,7 @@ dialog::backdrop{background:rgb(40 5 20/.55)}
 .comprar.ml{background:var(--ml);color:#2d3277}
 .nota{font-size:14px;color:var(--mut);margin:0}
 .fechar{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.15)}
-footer{background:var(--rose);color:#fff;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer{background:#a61e4d;color:#fff;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:center}
 footer p{margin:0;font-size:15px}
 footer a{font-weight:800}
@@ -258,7 +258,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
     $('grade').insertAdjacentHTML('beforeend', fatia.map(p => {
       const f = fotos(p, 'md')[0];
       return `<button class="card" type="button" data-id="${esc(p.id)}">
-        <div class="foto">${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async">` : ''}</div>
+        <div class="foto">${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</div>
         <div class="info"><span class="nome">${esc(p.t)}</span><span class="preco">${precoHTML(p)}</span><span class="ver">Ver detalhes</span></div>
       </button>`;
     }).join(''));
