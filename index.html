@@ -2,106 +2,189 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>Lojas Princess – Site em construção</title>
-<meta name="description" content="Lojas Princess: nosso site está em construção. Em breve, novidades por aqui.">
+<title>Lojas Princess – Vitrine</title>
+<meta name="description" content="Vitrine da Lojas Princess: brinquedos, bicicletas infantis, cozinha, casa, calçados infantis e muito mais, com os mesmos preços da nossa loja na Shopee.">
+<meta name="claude:search" content="Vitrine online da Lojas Princess com centenas de produtos, fotos e preços. A pessoa busca, filtra por categoria e abre cada produto para ver as fotos e ir comprar na Shopee. Visual rosa framboesa com dourado, como a vitrine de uma loja infantil. Também chamada de catálogo ou loja virtual.">
+<meta property="og:title" content="Lojas Princess – Vitrine">
+<meta property="og:description" content="Brinquedos, bicicletas infantis, cozinha, casa e calçados infantis com os preços da nossa loja na Shopee.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: doce, acolhedor, de loja infantil, sem exagero.
-IDEA: a vitrine coberta de uma loja que vai abrir, com a placa "em breve".
-PICTURE: um sapatinho com coroa sobre uma almofada, desenhado em SVG.
-COLOUR and TYPE: rosa framboesa dominante, creme de apoio, dourado de acento; Fraunces + Nunito.
-LAYOUT: uma tela só, centralizada; texto embaixo do desenho no celular, ao lado no computador.
+VOICE: loja infantil e de casa, alegre mas organizada; quem chega quer achar o produto e comprar.
+IDEA: a vitrine iluminada da loja Princess, com cada produto numa prateleira e a etiqueta de preço.
+PICTURE: a própria grade de produtos, com fotos grandes; um toldo rosa com a coroa no topo.
+COLOUR: creme rosado de fundo, framboesa dominante, dourado de acento, laranja Shopee só no botão de compra.
+TYPE: Fraunces para títulos e preços, Nunito para o resto.
+LAYOUT: topo compacto (marca, busca), faixa de categorias, grade de 4 a 5 colunas no computador, 2 no celular.
 */
-:root{color-scheme:light dark;--bg:light-dark(#fde8ee,#2a0f1a);--bg2:light-dark(#f9d3de,#3a1424);--ink:light-dark(#3b0d1f,#fdeef3);--mut:light-dark(#7a3a52,#e6b9c9);--rose:#d6336c;--gold:#e8b44a;--card:light-dark(#fff,#3a1424);--line:light-dark(#f2c2d1,#5a2238)}
+:root{color-scheme:light dark;--bg:light-dark(#fff7f9,#1f0b14);--bg2:light-dark(#fde8ee,#2e1020);--card:light-dark(#fff,#2a0f1d);--ink:light-dark(#3b0d1f,#fdeef3);--mut:light-dark(#86506a,#d9aec0);--rose:light-dark(#c2255c,#f06595);--rose2:light-dark(#d6336c,#e64980);--gold:#e8b44a;--line:light-dark(#f2c9d6,#4a1a30);--shop:#ee4d2d;--ml:#ffe600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
-.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);max-width:1100px;width:100%;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,20px)}
-.fig{aspect-ratio:1/1;max-width:460px;width:100%;justify-self:center}
-.fig svg{width:100%;height:100%;display:block}
-.marca{font:600 15px Nunito,sans-serif;color:var(--rose);letter-spacing:.02em;margin:0 0 10px}
-h1{font:600 clamp(34px,5.2vw,52px)/1.05 Fraunces,Georgia,serif;margin:0 0 16px;text-wrap:balance}
-p{margin:0 0 14px;color:var(--mut);max-width:46ch}
-.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
-.shopee{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#ee4d2d;color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 6px 16px rgba(238,77,45,.3)}
-.shopee:hover{background:#d73f20}.shopee:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.selo{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--rose);color:var(--rose);font-weight:700;font-size:15px}
-@media(max-width:760px){.acoes{justify-content:center}}
-.selo i{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:pulsa 1.6s ease-in-out infinite}
-@keyframes pulsa{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.selo i{animation:none}}
-footer{text-align:center;font-size:13px;color:var(--mut);padding:18px}
-@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);text-align:center}.fig{max-width:300px}p{margin-inline:auto}}
-/* retorno de autorização Shopee */
-#auth{display:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:520px;margin:0 auto;text-align:left}
-.card h2{font:600 24px/1.15 Fraunces,Georgia,serif;margin:0 0 8px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.toldo{background:var(--rose);color:#fff;position:relative}
+.toldo::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 14px 0,var(--rose) 13px,transparent 14px) 0 0/28px 14px repeat-x}
+.topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px 18px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto}
+.marca svg{width:44px;height:44px;flex:none}
+.marca b{font:700 26px/1 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.marca small{display:block;font:600 13px Nunito,sans-serif;opacity:.85;margin-top:2px}
+.busca{flex:1 1 320px;max-width:520px;position:relative}
+.busca input{width:100%;font:16px Nunito,sans-serif;min-height:46px;padding:0 16px 0 44px;border-radius:999px;border:0;background:#fff;color:#3b0d1f}
+.busca input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.busca svg{position:absolute;left:15px;top:50%;translate:0 -50%;width:18px;height:18px;color:#a61e4d}
+.btn-loja{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--shop);color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+.btn-loja:hover{background:#d73f20}
+.intro{padding-block:34px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.intro p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.selos{display:flex;gap:8px;flex-wrap:wrap}
+.selo{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--bg2);font-size:14px;font-weight:700;color:var(--rose)}
+.selo i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.cats{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+.cats .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:thin}
+.chip{flex:none;font:700 15px Nunito,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip span{color:var(--mut);font-weight:600;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.chip[aria-pressed=true] span{color:#ffe3ec}
+.chip:focus-visible,.ord select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:18px 14px}
+.barra strong{font-size:15px}
+.ord{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
+.ord select{font:600 15px Nunito,sans-serif;min-height:40px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;padding-bottom:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer;transition:translate .15s,box-shadow .15s}
+.card:hover{translate:0 -3px;box-shadow:0 10px 24px color-mix(in srgb,var(--rose) 18%,transparent)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.foto{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:contain}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nome{font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.preco{font:700 22px/1 Fraunces,Georgia,serif;color:var(--rose);margin-top:auto;white-space:nowrap}
+.preco small{font:600 13px Nunito,sans-serif;color:var(--mut)}
+.ver{font-size:14px;font-weight:800;color:var(--shop)}
+.mais{display:flex;justify-content:center;padding-bottom:48px}
+.mais button{font:800 16px Nunito,sans-serif;min-height:48px;padding:0 28px;border-radius:999px;border:2px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer}
+.mais button:hover{background:var(--rose);color:#fff}
+.vazio{padding:48px 0;text-align:center;color:var(--mut)}
+dialog{border:0;padding:0;border-radius:20px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(40 5 20/.55)}
+.det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.gal{position:relative;background:#fff}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho img{flex:0 0 100%;aspect-ratio:1/1;object-fit:contain;scroll-snap-align:center;width:100%}
+.seta{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.9);color:#a61e4d;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.15)}
+.seta.ant{left:10px}.seta.prox{right:10px}
+.pontos{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.pontos i{width:8px;height:8px;border-radius:50%;background:#e6b3c6}.pontos i.on{background:#c2255c}
+.txt{padding:28px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.txt h2{font:700 clamp(22px,2.6vw,28px)/1.15 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+.txt .preco{font-size:34px}
+.txt .cat{font-size:14px;font-weight:700;color:var(--mut)}
+.comprar{display:flex;justify-content:center;align-items:center;gap:10px;min-height:54px;border-radius:14px;background:var(--shop);color:#fff;font-weight:800;font-size:18px;text-decoration:none}
+.comprar:hover{background:#d73f20}
+.comprar.ml{background:var(--ml);color:#2d3277}
+.nota{font-size:14px;color:var(--mut);margin:0}
+.fechar{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.15)}
+footer{background:var(--rose);color:#fff;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;font-size:15px}
+footer a{font-weight:800}
+#auth{display:none;padding-block:48px}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:520px;margin:0 auto}
+.acard h2{font:600 24px/1.15 Fraunces,Georgia,serif;margin:0 0 8px}
 .row{margin:0 0 12px}.row label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .val{display:flex;gap:8px}
 .val input{flex:1;font:15px ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.val button{font:700 14px Nunito,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--rose);color:#fff;cursor:pointer}
-.val button:focus-visible,.val input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.ok{color:#1d8f4e}.err{color:#c0392b}
-.nota{font-size:13px}
+.val button{font:700 14px Nunito,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--rose2);color:#fff;cursor:pointer}
+.ok{color:#1d8f4e}
+@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}.txt{padding:20px}.intro{grid-template-columns:minmax(0,1fr)}.btn-loja{display:none}}
+@media(max-width:520px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}.nome{font-size:14px}.preco{font-size:19px}.marca b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
 <body>
-<main class="wrap" id="site">
-  <div class="fig" aria-hidden="true">
-    <svg viewBox="0 0 400 400">
-      <defs>
-        <radialGradient id="sol" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="sap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06595"/><stop offset="1" stop-color="#c2255c"/></linearGradient>
-        <linearGradient id="alm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4f7"/><stop offset="1" stop-color="#f3bfd0"/></linearGradient>
-        <linearGradient id="our" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d27a"/><stop offset="1" stop-color="#d4952b"/></linearGradient>
-      </defs>
-      <circle cx="200" cy="190" r="180" fill="url(#sol)"/>
-      <g fill="#e8b44a" opacity=".8">
-        <path d="M70 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
-        <path d="M330 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
-        <path d="M320 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
-        <path d="M86 270l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
-      </g>
-      <ellipse cx="200" cy="330" rx="150" ry="18" fill="#000" opacity=".08"/>
-      <path d="M58 300c0-30 40-46 142-46s142 16 142 46-40 36-142 36S58 330 58 300z" fill="url(#alm)"/>
-      <path d="M70 296c20-18 60-28 130-28s110 10 130 28" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
-      <g>
-        <path d="M98 268c-6-34 10-62 40-70 26-7 44 6 62 22 20 18 48 24 82 26 22 2 34 12 34 24 0 8-6 14-16 14H118c-12 0-18-6-20-16z" fill="url(#sap)"/>
-        <path d="M142 214c20-8 38 4 54 20 18 18 44 24 76 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-        <path d="M150 218c10 16 30 24 52 22" fill="none" stroke="#a61e4d" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="206" cy="238" r="8" fill="#e8b44a"/>
-        <path d="M108 284h212" stroke="#a61e4d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M232 244c10-12 26-14 34-6-10 2-18 8-22 16z" fill="#f783ac"/>
-        <path d="M232 244c-2-16 8-28 20-28-4 8-6 18-4 28z" fill="#f783ac"/>
-      </g>
-      <g transform="translate(150 96)">
-        <path d="M0 64L-6 14l30 26L50 0l26 40 30-26-6 50z" fill="url(#our)"/>
-        <rect x="0" y="62" width="100" height="14" rx="4" fill="#d4952b"/>
-        <circle cx="-6" cy="12" r="7" fill="#f7d27a"/><circle cx="50" cy="-2" r="8" fill="#f7d27a"/><circle cx="106" cy="12" r="7" fill="#f7d27a"/>
-        <circle cx="50" cy="50" r="8" fill="#d6336c"/><circle cx="22" cy="54" r="5" fill="#fff"/><circle cx="78" cy="54" r="5" fill="#fff"/>
-      </g>
-    </svg>
+<div id="site">
+<header class="toldo">
+  <div class="wrap topo">
+    <a class="marca" href="./" aria-label="Lojas Princess, início">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#fff"/><path d="M11 31l-2-15 8 7 7-11 7 11 8-7-2 15z" fill="#e8b44a"/><rect x="11" y="31" width="26" height="5" rx="2" fill="#d4952b"/><circle cx="24" cy="25" r="3" fill="#c2255c"/></svg>
+      <span><b>Lojas Princess</b><small>Vitrine oficial</small></span>
+    </a>
+    <label class="busca"><span hidden>Buscar produto</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="O que você procura? Ex.: bicicleta, panela, sandália" autocomplete="off">
+    </label>
+    <a class="btn-loja" href="https://shopee.com.br/princess_shoes26" target="_blank" rel="noopener">Nossa loja na Shopee</a>
   </div>
-  <div>
-    <p class="marca">Lojas Princess</p>
-    <h1>Nosso site está em construção</h1>
-    <p>Estamos preparando uma vitrine nova, com carinho, para você encontrar nossos produtos com facilidade.</p>
-    <p>Enquanto isso, você já pode comprar na nossa loja da Shopee.</p>
-    <div class="acoes">
-      <a class="shopee" href="https://shopee.com.br/princess_shoes26" target="_blank" rel="noopener">Comprar na Shopee</a>
-      <span class="selo"><i></i>Site em breve</span>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <div>
+      <h1>Tudo da Princess num só lugar</h1>
+      <p>Brinquedos, bicicletas infantis, cozinha, casa e calçados infantis. Os preços são os mesmos da nossa loja na Shopee: escolha aqui e finalize a compra por lá, com a garantia da Shopee.</p>
     </div>
-  </div>
+    <div class="selos"><span class="selo"><i></i>Compra garantida Shopee</span><span class="selo"><i></i>Envio para todo o Brasil</span></div>
+  </section>
+
+  <nav class="cats" aria-label="Categorias"><div class="wrap" id="cats"></div></nav>
+
+  <section class="wrap">
+    <div class="barra">
+      <strong id="total" aria-live="polite">Carregando produtos…</strong>
+      <label class="ord">Ordenar
+        <select id="ordem">
+          <option value="rel">Destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="az">Nome (A a Z)</option>
+        </select>
+      </label>
+    </div>
+    <div class="grade" id="grade"></div>
+    <div class="mais"><button id="vermais" type="button" hidden>Ver mais produtos</button></div>
+  </section>
 </main>
 
+<footer>
+  <div class="wrap">
+    <p><strong>Lojas Princess</strong> · Princess Shoes Fábrica de Calçados Ltda</p>
+    <p>Atendimento e compras pela <a href="https://shopee.com.br/princess_shoes26" target="_blank" rel="noopener">nossa loja na Shopee</a></p>
+    <p>© <span id="ano"></span></p>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="mtit">
+  <button class="fechar" id="fechar" type="button" aria-label="Fechar">×</button>
+  <div class="det">
+    <div class="gal">
+      <div class="trilho" id="trilho"></div>
+      <button class="seta ant" id="ant" type="button" aria-label="Foto anterior">‹</button>
+      <button class="seta prox" id="prox" type="button" aria-label="Próxima foto">›</button>
+      <div class="pontos" id="pontos"></div>
+    </div>
+    <div class="txt">
+      <span class="cat" id="mcat"></span>
+      <h2 id="mtit"></h2>
+      <div class="preco" id="mpre"></div>
+      <a class="comprar" id="mshop" target="_blank" rel="noopener">Comprar na Shopee</a>
+      <a class="comprar ml" id="mml" target="_blank" rel="noopener" hidden>Comprar no Mercado Livre</a>
+      <p class="nota">Ao clicar você vai para a página do produto na Shopee, onde escolhe cor ou tamanho, vê o frete e finaliza a compra.</p>
+    </div>
+  </div>
+</dialog>
+</div>
+
 <main class="wrap" id="auth">
-  <div class="card">
+  <div class="acard">
     <h2>Autorização da Shopee</h2>
     <p id="status">Lendo os dados…</p>
     <div class="row" id="r-code"><label for="code">Código de autorização (code)</label><div class="val"><input id="code" readonly><button type="button" data-copy="code">Copiar</button></div></div>
@@ -111,32 +194,128 @@ footer{text-align:center;font-size:13px;color:var(--mut);padding:18px}
   </div>
 </main>
 
-<footer>© <span id="ano"></span> Lojas Princess</footer>
-
 <script>
 {
-  document.getElementById('ano').textContent = new Date().getFullYear();
-  const q = new URLSearchParams(location.search);
-  const campos = {code: 'r-code', shop_id: 'r-shop', main_account_id: 'r-main'};
-  const tem = Object.keys(campos).some(c => q.get(c));
-  if (tem) {
-    document.getElementById('site').style.display = 'none';
-    document.getElementById('auth').style.display = 'grid';
-    document.title = 'Autorização Shopee – Lojas Princess';
-    for (const [c, r] of Object.entries(campos)) {
-      const v = q.get(c);
-      if (v) document.getElementById(c).value = v; else document.getElementById(r).style.display = 'none';
-    }
-    const st = document.getElementById('status');
-    if (q.get('code')) { st.textContent = 'Autorização recebida. Copie os dados abaixo.'; st.className = 'ok'; }
-    else { st.textContent = 'Retorno recebido sem código de autorização (pode ser uma desautorização).'; }
-    history.replaceState(null, '', location.pathname);
-    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-      const inp = document.getElementById(b.dataset.copy);
-      try { await navigator.clipboard.writeText(inp.value); } catch (e) { inp.select(); document.execCommand && document.execCommand('copy'); }
-      const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1500);
-    }));
+const $ = id => document.getElementById(id);
+$('ano').textContent = new Date().getFullYear();
+
+/* Retorno da autorização da Shopee (Open Platform) */
+const q = new URLSearchParams(location.search);
+const campos = {code: 'r-code', shop_id: 'r-shop', main_account_id: 'r-main'};
+if (Object.keys(campos).some(c => q.get(c))) {
+  $('site').style.display = 'none';
+  $('auth').style.display = 'block';
+  document.title = 'Autorização Shopee – Lojas Princess';
+  for (const [c, r] of Object.entries(campos)) { const v = q.get(c); if (v) $(c).value = v; else $(r).style.display = 'none'; }
+  const st = $('status');
+  if (q.get('code')) { st.textContent = 'Autorização recebida. Copie os dados abaixo.'; st.className = 'ok'; }
+  else st.textContent = 'Retorno recebido sem código de autorização (pode ser uma desautorização).';
+  history.replaceState(null, '', location.pathname);
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const inp = $(b.dataset.copy);
+    try { await navigator.clipboard.writeText(inp.value); } catch (e) { inp.select(); }
+    const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1500);
+  }));
+} else {
+  /* Vitrine */
+  const LOJA = '1743325642';
+  const WD = 'https://wedrop-products-images.nyc3.cdn.digitaloceanspaces.com/';
+  const SP = 'https://cf.shopee.com.br/file/';
+  const ORDEM_CATS = ['Brinquedos','Bicicletas e passeio','Calçados','Cozinha','Casa e organização','Limpeza e lavanderia','Escola e papelaria','Pets','Beleza e cuidados','Ferramentas','Natal'];
+  const POR_PAG = 40;
+  let todos = [], lista = [], mostrando = 0, cat = 'Todos', atual = null;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+  const fotos = (p, tam) => p.i.length ? p.i.map(x => WD + x + '-' + tam + '.jpg') : (p.s ? [SP + p.s] : []);
+  const linkShopee = p => 'https://shopee.com.br/product/' + LOJA + '/' + p.id;
+  const precoHTML = p => p.p > 0 ? brl(p.p) : '<small>Ver preço na Shopee</small>';
+
+  function chips() {
+    const n = {}; todos.forEach(p => n[p.g] = (n[p.g] || 0) + 1);
+    const cs = ['Todos', ...ORDEM_CATS.filter(c => n[c])];
+    $('cats').innerHTML = cs.map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}<span>${c === 'Todos' ? todos.length : n[c]}</span></button>`).join('');
   }
+
+  function filtrar() {
+    const termo = norm($('q').value.trim());
+    const palavras = termo.split(/\s+/).filter(Boolean);
+    lista = todos.filter(p => (cat === 'Todos' || p.g === cat) && palavras.every(w => p.n.includes(w)));
+    const o = $('ordem').value;
+    if (o === 'menor') lista.sort((a, b) => (a.p || 1e9) - (b.p || 1e9));
+    else if (o === 'maior') lista.sort((a, b) => b.p - a.p);
+    else if (o === 'az') lista.sort((a, b) => a.t.localeCompare(b.t, 'pt-BR'));
+    mostrando = 0; $('grade').innerHTML = '';
+    const n = lista.length;
+    $('total').textContent = n ? `${n} ${n === 1 ? 'produto' : 'produtos'}${cat !== 'Todos' ? ' em ' + cat : ''}` : '';
+    if (!n) $('grade').innerHTML = '<p class="vazio">Nenhum produto encontrado. Tente outra palavra ou outra categoria.</p>';
+    mais();
+  }
+
+  function mais() {
+    const fatia = lista.slice(mostrando, mostrando + POR_PAG);
+    $('grade').insertAdjacentHTML('beforeend', fatia.map(p => {
+      const f = fotos(p, 'md')[0];
+      return `<button class="card" type="button" data-id="${esc(p.id)}">
+        <div class="foto">${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async">` : ''}</div>
+        <div class="info"><span class="nome">${esc(p.t)}</span><span class="preco">${precoHTML(p)}</span><span class="ver">Ver detalhes</span></div>
+      </button>`;
+    }).join(''));
+    mostrando += fatia.length;
+    $('vermais').hidden = mostrando >= lista.length;
+    if (!$('vermais').hidden) $('vermais').textContent = `Ver mais produtos (${lista.length - mostrando} restantes)`;
+  }
+
+  function abrir(id, push) {
+    const p = todos.find(x => x.id === id); if (!p) return;
+    atual = p;
+    const fs = fotos(p, 'xl');
+    $('trilho').innerHTML = fs.map((f, i) => `<img src="${esc(f)}" alt="${esc(p.t)} – foto ${i + 1}" loading="lazy">`).join('');
+    $('pontos').innerHTML = fs.length > 1 ? fs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('') : '';
+    $('ant').hidden = $('prox').hidden = fs.length < 2;
+    $('mcat').textContent = p.g;
+    $('mtit').textContent = p.t;
+    $('mpre').innerHTML = precoHTML(p);
+    $('mshop').href = linkShopee(p);
+    $('mml').hidden = !p.ml; if (p.ml) $('mml').href = p.ml;
+    $('trilho').scrollLeft = 0;
+    if (!$('modal').open) $('modal').showModal();
+    if (push) history.replaceState(null, '', '#p-' + p.id);
+  }
+  function fechar() { $('modal').close(); }
+  $('modal').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname); });
+  $('modal').addEventListener('click', e => { if (e.target === $('modal')) fechar(); });
+  $('fechar').addEventListener('click', fechar);
+  const passo = d => { const t = $('trilho'); t.scrollBy({left: d * t.clientWidth, behavior: 'smooth'}); };
+  $('ant').addEventListener('click', () => passo(-1));
+  $('prox').addEventListener('click', () => passo(1));
+  $('modal').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') passo(-1); if (e.key === 'ArrowRight') passo(1); });
+  $('trilho').addEventListener('scroll', () => {
+    const t = $('trilho'), i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+    [...$('pontos').children].forEach((d, k) => d.className = k === i ? 'on' : '');
+  }, {passive: true});
+
+  $('grade').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) abrir(c.dataset.id, true); });
+  $('cats').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    cat = b.dataset.c;
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    filtrar();
+  });
+  let tm; $('q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(filtrar, 180); });
+  $('ordem').addEventListener('change', filtrar);
+  $('vermais').addEventListener('click', mais);
+
+  fetch('produtos.json').then(r => r.json()).then(d => {
+    todos = d.map(p => ({...p, n: norm(p.t)}));
+    /* Destaques: brinquedos e bicicletas primeiro, depois o resto como veio */
+    const peso = {'Brinquedos': 0, 'Bicicletas e passeio': 1, 'Calçados': 2};
+    todos.sort((a, b) => (peso[a.g] ?? 3) - (peso[b.g] ?? 3));
+    chips(); filtrar();
+    const m = location.hash.match(/^#p-(\d+)$/); if (m) abrir(m[1], false);
+  }).catch(() => { $('total').textContent = 'Não foi possível carregar os produtos agora. Atualize a página.'; });
+}
 }
 </script>
 </body>
