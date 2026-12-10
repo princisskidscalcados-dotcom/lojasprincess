@@ -326,7 +326,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
   const POR_PAG = 40;
   let todos = [], lista = [], mostrando = 0, cat = 'Todos', atualId = null, descP = null;
   const VID = 'https://wedrop-products-images.nyc3.cdn.digitaloceanspaces.com/videos/';
-  const carregarDesc = () => descP || (descP = fetch('descricoes.json').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const carregarDesc = () => descP || (descP = fetch('descricoes.json?v=20261210b').then(r => r.ok ? r.json() : {}).catch(() => ({})));
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -434,7 +434,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
   $('ordem').addEventListener('change', filtrar);
   $('vermais').addEventListener('click', mais);
 
-  fetch('produtos.json').then(r => r.json()).then(d => {
+  fetch('produtos.json?v=20261210b').then(r => r.json()).then(d => {
     todos = d.map(p => ({...p, n: norm(p.t)}));
     const peso = {'Brinquedos': 0, 'Bicicletas e passeio': 1, 'Calçados': 2};
     todos.sort((a, b) => (peso[a.g] ?? 3) - (peso[b.g] ?? 3));
