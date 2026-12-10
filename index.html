@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lojas Princess – Site em construção</title>
+<meta name="description" content="Lojas Princess: nosso site está em construção. Em breve, novidades por aqui.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: doce, acolhedor, de loja infantil, sem exagero.
+IDEA: a vitrine coberta de uma loja que vai abrir, com a placa "em breve".
+PICTURE: um sapatinho com coroa sobre uma almofada, desenhado em SVG.
+COLOUR and TYPE: rosa framboesa dominante, creme de apoio, dourado de acento; Fraunces + Nunito.
+LAYOUT: uma tela só, centralizada; texto embaixo do desenho no celular, ao lado no computador.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fde8ee,#2a0f1a);--bg2:light-dark(#f9d3de,#3a1424);--ink:light-dark(#3b0d1f,#fdeef3);--mut:light-dark(#7a3a52,#e6b9c9);--rose:#d6336c;--gold:#e8b44a;--card:light-dark(#fff,#3a1424);--line:light-dark(#f2c2d1,#5a2238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);max-width:1100px;width:100%;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,20px)}
+.fig{aspect-ratio:1/1;max-width:460px;width:100%;justify-self:center}
+.fig svg{width:100%;height:100%;display:block}
+.marca{font:600 15px Nunito,sans-serif;color:var(--rose);letter-spacing:.02em;margin:0 0 10px}
+h1{font:600 clamp(34px,5.2vw,52px)/1.05 Fraunces,Georgia,serif;margin:0 0 16px;text-wrap:balance}
+p{margin:0 0 14px;color:var(--mut);max-width:46ch}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.shopee{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#ee4d2d;color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 6px 16px rgba(238,77,45,.3)}
+.shopee:hover{background:#d73f20}.shopee:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.selo{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--rose);color:var(--rose);font-weight:700;font-size:15px}
+@media(max-width:760px){.acoes{justify-content:center}}
+.selo i{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.selo i{animation:none}}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:18px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);text-align:center}.fig{max-width:300px}p{margin-inline:auto}}
+/* retorno de autorização Shopee */
+#auth{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:520px;margin:0 auto;text-align:left}
+.card h2{font:600 24px/1.15 Fraunces,Georgia,serif;margin:0 0 8px}
+.row{margin:0 0 12px}.row label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.val{display:flex;gap:8px}
+.val input{flex:1;font:15px ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.val button{font:700 14px Nunito,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--rose);color:#fff;cursor:pointer}
+.val button:focus-visible,.val input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ok{color:#1d8f4e}.err{color:#c0392b}
+.nota{font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap" id="site">
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="sol" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f06595"/><stop offset="1" stop-color="#c2255c"/></linearGradient>
+        <linearGradient id="alm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4f7"/><stop offset="1" stop-color="#f3bfd0"/></linearGradient>
+        <linearGradient id="our" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d27a"/><stop offset="1" stop-color="#d4952b"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="190" r="180" fill="url(#sol)"/>
+      <g fill="#e8b44a" opacity=".8">
+        <path d="M70 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+        <path d="M330 120l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+        <path d="M320 300l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+        <path d="M86 270l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/>
+      </g>
+      <ellipse cx="200" cy="330" rx="150" ry="18" fill="#000" opacity=".08"/>
+      <path d="M58 300c0-30 40-46 142-46s142 16 142 46-40 36-142 36S58 330 58 300z" fill="url(#alm)"/>
+      <path d="M70 296c20-18 60-28 130-28s110 10 130 28" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+      <g>
+        <path d="M98 268c-6-34 10-62 40-70 26-7 44 6 62 22 20 18 48 24 82 26 22 2 34 12 34 24 0 8-6 14-16 14H118c-12 0-18-6-20-16z" fill="url(#sap)"/>
+        <path d="M142 214c20-8 38 4 54 20 18 18 44 24 76 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        <path d="M150 218c10 16 30 24 52 22" fill="none" stroke="#a61e4d" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="206" cy="238" r="8" fill="#e8b44a"/>
+        <path d="M108 284h212" stroke="#a61e4d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M232 244c10-12 26-14 34-6-10 2-18 8-22 16z" fill="#f783ac"/>
+        <path d="M232 244c-2-16 8-28 20-28-4 8-6 18-4 28z" fill="#f783ac"/>
+      </g>
+      <g transform="translate(150 96)">
+        <path d="M0 64L-6 14l30 26L50 0l26 40 30-26-6 50z" fill="url(#our)"/>
+        <rect x="0" y="62" width="100" height="14" rx="4" fill="#d4952b"/>
+        <circle cx="-6" cy="12" r="7" fill="#f7d27a"/><circle cx="50" cy="-2" r="8" fill="#f7d27a"/><circle cx="106" cy="12" r="7" fill="#f7d27a"/>
+        <circle cx="50" cy="50" r="8" fill="#d6336c"/><circle cx="22" cy="54" r="5" fill="#fff"/><circle cx="78" cy="54" r="5" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+  <div>
+    <p class="marca">Lojas Princess</p>
+    <h1>Nosso site está em construção</h1>
+    <p>Estamos preparando uma vitrine nova, com carinho, para você encontrar nossos produtos com facilidade.</p>
+    <p>Enquanto isso, você já pode comprar na nossa loja da Shopee.</p>
+    <div class="acoes">
+      <a class="shopee" href="https://shopee.com.br/princess_shoes26" target="_blank" rel="noopener">Comprar na Shopee</a>
+      <span class="selo"><i></i>Site em breve</span>
+    </div>
+  </div>
+</main>
+
+<main class="wrap" id="auth">
+  <div class="card">
+    <h2>Autorização da Shopee</h2>
+    <p id="status">Lendo os dados…</p>
+    <div class="row" id="r-code"><label for="code">Código de autorização (code)</label><div class="val"><input id="code" readonly><button type="button" data-copy="code">Copiar</button></div></div>
+    <div class="row" id="r-shop"><label for="shop_id">ID da loja (shop_id)</label><div class="val"><input id="shop_id" readonly><button type="button" data-copy="shop_id">Copiar</button></div></div>
+    <div class="row" id="r-main"><label for="main_account_id">ID da conta principal (main_account_id)</label><div class="val"><input id="main_account_id" readonly><button type="button" data-copy="main_account_id">Copiar</button></div></div>
+    <p class="nota">O código vale por poucos minutos e só pode ser usado uma vez. Nada é enviado para lugar nenhum: os dados aparecem apenas na sua tela.</p>
+  </div>
+</main>
+
+<footer>© <span id="ano"></span> Lojas Princess</footer>
+
+<script>
+{
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const q = new URLSearchParams(location.search);
+  const campos = {code: 'r-code', shop_id: 'r-shop', main_account_id: 'r-main'};
+  const tem = Object.keys(campos).some(c => q.get(c));
+  if (tem) {
+    document.getElementById('site').style.display = 'none';
+    document.getElementById('auth').style.display = 'grid';
+    document.title = 'Autorização Shopee – Lojas Princess';
+    for (const [c, r] of Object.entries(campos)) {
+      const v = q.get(c);
+      if (v) document.getElementById(c).value = v; else document.getElementById(r).style.display = 'none';
+    }
+    const st = document.getElementById('status');
+    if (q.get('code')) { st.textContent = 'Autorização recebida. Copie os dados abaixo.'; st.className = 'ok'; }
+    else { st.textContent = 'Retorno recebido sem código de autorização (pode ser uma desautorização).'; }
+    history.replaceState(null, '', location.pathname);
+    document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+      const inp = document.getElementById(b.dataset.copy);
+      try { await navigator.clipboard.writeText(inp.value); } catch (e) { inp.select(); document.execCommand && document.execCommand('copy'); }
+      const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1500);
+    }));
+  }
+}
+</script>
+</body>
+</html>
