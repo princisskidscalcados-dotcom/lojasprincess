@@ -313,8 +313,9 @@ if (Object.keys(campos).some(c => q.get(c))) {
   const CATS = [
     ['Brinquedos', '#ffe1ec'], ['Bicicletas e passeio', '#ffe9a8'], ['Calçados', '#e9e1ff'], ['Cozinha', '#c8f1e0'],
     ['Casa e organização', '#ffe1d1'], ['Limpeza e lavanderia', '#d6ecff'], ['Escola e papelaria', '#fff1c2'],
-    ['Pets', '#e4f5d0'], ['Beleza e cuidados', '#ffd9ea'], ['Ferramentas', '#e6e6ea'], ['Natal', '#ffd6d6']
+    ['Pets', '#e4f5d0'], ['Beleza e cuidados', '#ffd9ea'], ['Ferramentas', '#e6e6ea'], ['Natal e festas', '#ffd6d6']
   ];
+  const CAPAS = {'Brinquedos':'58224009529','Bicicletas e passeio':'58224115786','Calçados':'23994816174','Cozinha':'58274337438','Casa e organização':'58274422216','Limpeza e lavanderia':'58273916796','Escola e papelaria':'58223905920','Pets':'22195417459','Beleza e cuidados':'58223898026','Ferramentas':'22499903914','Natal e festas':'58274101253'};
   const ESTRELAS = ['58225189085', '58274018293', '58225200468', '58274019669'];
   const POR_PAG = 40;
   let todos = [], lista = [], mostrando = 0, cat = 'Todos';
@@ -343,7 +344,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
     $('n-prod').textContent = todos.length;
     $('n-cat').textContent = usadas.length;
     $('cats').innerHTML = usadas.map(([c, cor]) => {
-      const capa = todos.find(p => p.g === c && fotos(p, 'md').length);
+      const capa = todos.find(p => p.id === CAPAS[c]) || todos.find(p => p.g === c && fotos(p, 'md').length);
       return `<button class="cat" type="button" data-c="${esc(c)}" style="background:${cor}"><b>${esc(c)}</b><small>${n[c]} produtos</small>${capa ? img(fotos(capa, 'md')[0]) : ''}</button>`;
     }).join('');
     $('f-cats').innerHTML = usadas.slice(0, 6).map(([c]) => `<li><button type="button" data-c="${esc(c)}">${esc(c)}</button></li>`).join('');
