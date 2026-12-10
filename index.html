@@ -326,12 +326,12 @@ if (Object.keys(campos).some(c => q.get(c))) {
   const POR_PAG = 40;
   let todos = [], lista = [], mostrando = 0, cat = 'Todos', atualId = null, descP = null;
   const VID = 'https://wedrop-products-images.nyc3.cdn.digitaloceanspaces.com/videos/';
-  const carregarDesc = () => descP || (descP = fetch('descricoes.json?v=20261210b').then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const carregarDesc = () => descP || (descP = fetch('descricoes.json?v=20261210c').then(r => r.ok ? r.json() : {}).catch(() => ({})));
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const brl = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
-  const fotos = (p, tam) => p.i.length ? p.i.map(x => WD + x + '-' + tam + '.jpg') : (p.s ? [SP + p.s] : []);
+  const fotos = (p, tam) => p.i.length ? p.i.map(x => WD + x + '-' + tam + '.jpg') : (p.si ? p.si.map(x => SP + x) : (p.s ? [SP + p.s] : []));
   const linkShopee = p => 'https://shopee.com.br/product/' + LOJA + '/' + p.id;
   const precoHTML = p => p.p > 0 ? brl(p.p) : '<small>Ver preço na Shopee</small>';
   const img = (src, cls = '') => src ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" ${cls} onerror="this.remove()">` : '';
@@ -339,7 +339,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
   const cardHTML = p => {
     const f = fotos(p, 'md');
     return `<button class="card" type="button" data-id="${esc(p.id)}">
-      <div class="foto">${p.g === 'Calçados' && !p.i.length ? '<span class="tag">Fabricação própria</span>' : ''}${p.v ? '<span class="tag vid">▶ Vídeo</span>' : ''}${img(f[0])}${f[1] ? img(f[1]) : ''}</div>
+      <div class="foto">${p.fp ? '<span class="tag">Fabricação própria</span>' : ''}${p.v ? '<span class="tag vid">▶ Vídeo</span>' : ''}${img(f[0])}${f[1] ? img(f[1]) : ''}</div>
       <div class="info"><span class="nome">${esc(p.t)}</span><div class="linha"><span class="preco">${precoHTML(p)}</span><span class="mini" aria-hidden="true">→</span></div></div>
     </button>`;
   };
@@ -434,7 +434,7 @@ if (Object.keys(campos).some(c => q.get(c))) {
   $('ordem').addEventListener('change', filtrar);
   $('vermais').addEventListener('click', mais);
 
-  fetch('produtos.json?v=20261210b').then(r => r.json()).then(d => {
+  fetch('produtos.json?v=20261210c').then(r => r.json()).then(d => {
     todos = d.map(p => ({...p, n: norm(p.t)}));
     const peso = {'Brinquedos': 0, 'Bicicletas e passeio': 1, 'Calçados': 2};
     todos.sort((a, b) => (peso[a.g] ?? 3) - (peso[b.g] ?? 3));
