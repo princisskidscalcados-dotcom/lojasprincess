@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 
 export const HOSTS = {
   live: 'https://partner.shopeemobile.com',
-  sandbox: 'https://partner.test-stable.shopeemobile.com',
+  sandbox: 'https://openplatform.sandbox.test-stable.shopee.sg',
 };
 
 export function cfg() {
